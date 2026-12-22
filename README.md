@@ -1,133 +1,239 @@
-# 🦉 Zippto Night Owl — Midnight Delivery Analytics
+<div align="center">
 
-> **Settling the CFO vs. Growth debate with audited data:** Evaluating Zippto's midnight–4 AM IST grocery delivery launch across 4 Indian cities (16 weeks, 340K raw order rows) and its randomized free-delivery experiment.
+# 🦉 Zippto Night Owl
 
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![MySQL 8.0](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit%20%2B%20Plotly-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![Progress](https://img.shields.io/badge/Progress-Day%202%20of%206%20(M1%20%26%20M3%20Audited)-2ea44f)](#deliverables--6-day-roadmap)
+### Do midnight deliveries burn cash, or build a habit? An audited answer.
+
+*Analysis of Zippto's 00:00–04:00 IST delivery launch across 4 cities, plus its randomised free-delivery experiment*
+
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![pandas](https://img.shields.io/badge/pandas-2.2-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+
+[![Status](https://img.shields.io/badge/status-Day_2_of_6-2ea44f?style=flat-square)](#-roadmap)
+[![Q1–Q12](https://img.shields.io/badge/Q1--Q12-SQL_%E2%86%94_pandas_verified-blue?style=flat-square)](reports/m3_q1_q12_answers.md)
+[![Data Quality](https://img.shields.io/badge/M1-5_planted_issues_fixed-orange?style=flat-square)](reports/m1_data_quality_audit.md)
+
+**[📊 Answer Table](reports/m3_q1_q12_answers.md)** · **[🔍 Data Audit](reports/m1_data_quality_audit.md)** · **[🧠 AI Judgment Log](AI_JUDGMENT_LOG.md)** · **[🗄️ SQL](sql/)**
+
+</div>
 
 ---
 
-## Executive Context
+## 📌 Table of Contents
 
-Zippto, a 10-minute grocery app, launched **midnight–4 AM IST** delivery 8 weeks ago across **Bengaluru, Mumbai, Gurugram, and Hyderabad** (16 night-enabled dark stores out of 28), while simultaneously running a randomized **free-delivery experiment** (`free_delivery` vs. `control`, 42,000 assigned users).
-
-- **CFO's view:** Night operations burn cash due to higher rider payouts (₹58 vs. ₹34/order), ₹2,300/store-night fixed overhead, and waived delivery fees.
-- **Growth's view:** Night delivery drives strong habit formation (85.7% repeat rate) and incremental volume (+14.85% lift from free delivery).
-
-This repository provides a fully reproducible, end-to-end analytics pipeline — from raw data forensics (M1) and MySQL 8.0 SQL auditing (M3) to unit economics (M2), causal experiment readout (M4), an interactive Streamlit dashboard (M5), and a 1-page CFO decision memo (M6).
+- [The Question](#-the-question)
+- [Headline Numbers](#-headline-numbers)
+- [The 12 Business Questions](#-the-12-business-questions)
+- [Data Quality (M1)](#-data-quality-m1)
+- [How It Works](#%EF%B8%8F-how-it-works)
+- [Quick Start](#-quick-start)
+- [Repository Layout](#-repository-layout)
+- [Roadmap](#-roadmap)
 
 ---
 
-## At-a-Glance Audited Metrics (Since Launch: Weeks 9–16)
+## 🎯 The Question
 
-| Metric | Night (`00:00–04:00 IST`) | Day (`04:00–24:00 IST`) | Takeaway |
+Zippto, a 10-minute grocery app, launched **midnight-to-4 AM delivery** in **Bengaluru, Mumbai, Gurugram and Hyderabad** 8 weeks ago (16 of 28 dark stores are night-enabled), and **waived the delivery fee for a random half of users**.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 💸 The CFO says
+> *"Nights burn cash."*
+
+Riders cost **₹58/order** at night vs **₹34** midday, and every night-enabled store carries **₹2,300** of fixed cost per night, with or without orders.
+
+</td>
+<td width="50%" valign="top">
+
+### 📈 Growth says
+> *"Nights build a habit."*
+
+Night customers come back, and free delivery should pull more people into the habit.
+
+</td>
+</tr>
+</table>
+
+This repo settles it with cleaned, reproducible data. Every number traces back to a SQL query that is cross-checked against an independent pandas calculation.
+
+---
+
+## 📊 Headline Numbers
+
+<sub>Since launch = orders on or after **28 Sep 2026, 00:00 IST** (weeks 9–16). Delivered orders only, after cleaning.</sub>
+
+| | 🌙 Night <sub>00:00–04:00</sub> | ☀️ Day <sub>04:00–24:00</sub> | What it means |
 | :--- | ---: | ---: | :--- |
-| **Clean Delivered Orders** | **29,343** (16.89%) | **144,383** (83.11%) | 173,726 total since launch (`316,981` all 16w) |
-| **Average Order Value (GMV)** | **₹475.08** | **₹575.30** | Night baskets are ₹100.22 smaller (-17.4%) |
-| **On-Time Delivery %** | **80.31%** | **66.58%** | Night uses a 15-min SLA vs. 10-min Day SLA |
-| **Refund Rate (% of GMV)** | **2.72%** | **1.81%** | +91 bps higher refund rate at night |
-| **Contribution Margin / Order** | **-₹21.52** | **+₹97.17** | Negative across all 4 cities (worst: Hyderabad `-₹52.14`) |
-| **Night Repeat Rate (2+ orders)** | **85.72%** | — | 7,687 / 8,968 night buyers placed 2+ night orders |
-| **Free-Delivery Experiment Lift** | **+14.85%** | — | `0.7467` vs. `0.6501` night orders / assigned user |
+| **Orders** | 29,343 | 144,383 | Night is **16.89%** of volume |
+| **Avg order value** | ₹475.08 | ₹575.30 | Night baskets are **17% smaller** |
+| **On-time %** | 80.31% | 66.58% | Night runs on a looser 15-min promise (vs 10-min) |
+| **Refund rate** | 2.72% | 1.81% | Night refunds are **+0.91 pp** higher |
+| **Contribution margin / order** | 🔴 **−₹21.52** | 🟢 **+₹97.17** | Night loses money in **all 4 cities** |
+| **Repeat rate** (2+ night orders) | 85.72% | — | The habit is real |
+| **Free-delivery lift** (night orders/user) | +14.85% | — | Raw lift; significance testing is pending (M4) |
 
-> Full SQL queries and verified outputs: **[`reports/m3_q1_q12_answers.md`](reports/m3_q1_q12_answers.md)** | Full data audit: **[`reports/m1_data_quality_audit.md`](reports/m1_data_quality_audit.md)**
+> [!NOTE]
+> **Early read (not a final verdict):** both sides are partly right. Night orders are margin-negative after store costs, but the habit signal is strong. The unit-economics breakdown (M2) and the experiment readout with confidence intervals (M4) will decide the recommendation in the CFO memo.
 
 ---
 
-## Pipeline Architecture
+## ❓ The 12 Business Questions
+
+<details open>
+<summary><b>Click to collapse the answer table</b></summary>
+
+<br>
+
+| # | Question | Answer |
+| :-: | :--- | :--- |
+| 1 | Delivered orders after cleaning (all 16 weeks) | **316,981** |
+| 2 | Net GMV by city since launch, ranked | 🥇 Bengaluru ₹3.21 Cr · 🥈 Mumbai ₹2.92 Cr · 🥉 Gurugram ₹1.70 Cr · Hyderabad ₹1.68 Cr |
+| 3 | Night share of orders since launch | **16.89%** |
+| 4 | AOV, night vs day | Night **₹475.08** · Day **₹575.30** |
+| 5 | On-time %, night vs day | Night **80.31%** · Day **66.58%** |
+| 6 | Contribution margin per order, night vs day | Night **−₹21.52** · Day **+₹97.17** |
+| 7 | Most negative CM per night order | **Hyderabad** (−₹52.14) |
+| 8 | Night repeat rate | **85.72%** (7,687 of 8,968) |
+| 9 | Refund rate, night vs day | Night **2.72%** · Day **1.81%** |
+| 10 | Duplicate order rows removed | **3,702** |
+| 11 | Raw rows stamped in UTC | **102,224** |
+| 12 | Night orders per assigned user & lift | Free **0.7467** · Control **0.6501** · Lift **+14.85%** |
+
+Exact rupee values and the query behind every answer are in **[`reports/m3_q1_q12_answers.md`](reports/m3_q1_q12_answers.md)**.
+
+</details>
+
+---
+
+## 🔍 Data Quality (M1)
+
+The raw data had five planted problems. Two of them quietly change the night/day split if handled carelessly.
+
+| Issue | Rows affected | Fix |
+| :--- | ---: | :--- |
+| Duplicate orders | 3,702 | Normalise city + timezone **first**, then dedupe on `order_id` |
+| UTC timestamps mixed with IST | 102,224 | Convert `legacy_pos` rows (`…Z`) to IST (+05:30) |
+| City spelling variants | 102,359 | Map 13 variants (`Bombay`, `BLR`, `Gurgaon`, `hyderabad␣`…) to 4 cities |
+| Test orders | 917 | Drop `is_test = True` (900 left after dedupe) |
+| Refunds as negative rows | 10,128 | Move to a `refunds` table, linked by parent `order_id` |
+
+**Cleaning funnel:** `340,249` raw → `336,547` deduped → `335,647` without tests → **`316,981` delivered**
+
+<details>
+<summary><b>⚠️ Three traps we caught</b></summary>
+
+<br>
+
+1. **The exact-duplicate trap.** `drop_duplicates()` on full rows finds only **1,133** duplicates. The other **2,569** are the same order logged twice with a different city spelling or a UTC vs IST timestamp. After normalising, all 3,702 pairs agree on every business field.
+2. **The midnight boundary.** Converting UTC to IST moves **8,769** delivered orders from day into the night window and **6,715** the other way. Without it, Q3–Q9 are wrong.
+3. **The +6 hour refund offset.** Every refund row is stamped exactly 6 hours after its parent order. Filtering refunds by their own timestamp would put **4,303** refunds in the wrong day/night bucket and **33** on the wrong side of launch. All queries attribute refunds through the parent order instead.
+
+</details>
+
+Full audit: **[`reports/m1_data_quality_audit.md`](reports/m1_data_quality_audit.md)**
+
+---
+
+## ⚙️ How It Works
+
+```mermaid
+flowchart LR
+    A[("📦 Raw dataset<br/>340,249 rows")] --> B["🔍 m1_data_audit.py<br/>profile + assert"]
+    A --> C["🧹 clean_data.py<br/>normalise · dedupe · split"]
+    C --> D[("🗂️ data/clean/<br/>delivered · refunds · calendar")]
+    D --> E["🗄️ SQL Q1–Q12<br/>MySQL 8.0 dialect"]
+    D --> F["🐼 pandas<br/>independent recompute"]
+    E --> G{"✅ Match?"}
+    F --> G
+    G -->|yes| H["📊 M3 answer table"]
+    B --> I["📝 M1 audit report"]
+```
+
+**Margin formula** (from `cost_sheet.json`):
 
 ```text
-data/raw/ (zippto_night_owl_v1.1.zip)
-   │
-   ├──► src/m1_data_audit.py         ──► reports/m1_data_quality_audit.md & .json
-   │       • Profiles 340,249 raw rows & catalogs all 5 planted quality issues
-   │       • Catches exact-row dedup trap (2,569 non-exact duplicate order_ids)
-   │       • Catches +6h refund timestamp offset (4,303 night/day misclassifications)
-   │
-   ├──► src/clean_data.py            ──► data/clean/ (normalized CSV tables)
-   │       • Normalizes 13 city variants -> 4 canonical cities (0 mismatches)
-   │       • Converts 102,224 UTC ('Z') timestamps -> IST (+05:30)
-   │       • Deduplicates deterministically (-3,702) & drops test orders (-900)
-   │       • Separates 10,005 refunds linked to parent_order_id (0 orphans)
-   │
-   └──► src/run_day2_sql_audit.py    ──► reports/m3_q1_q12_answers.md & .json
-           • Executes sql/01_schema.sql, 02_cleaning_pipeline.sql, 03_business_questions_q1_q12.sql
-           • Cross-verifies all 12 SQL answers 100% against independent pandas logic
+Net revenue          = 22% × (GMV − discount) + delivery fee
+Contribution margin  = Net revenue − rider cost (by hour) − ₹7 packaging − night store cost
+Night store cost     = ₹2,300 × 16 stores × 56 nights = ₹20.6 lakh, spread over night orders
+                       (store-nights with zero orders still count)
 ```
 
 ---
 
-## Repository Structure
-
-```text
-zippto-night-owl/
-├── app/                                  # Live Streamlit + Plotly dashboard (Day 5 — M5)
-├── data/
-│   ├── raw/                              # Downloaded via src/download_data.py (gitignored)
-│   └── clean/                            # Generated via src/clean_data.py (gitignored)
-├── notebooks/                            # Exploratory & statistical notebooks (Days 3–4)
-├── reports/
-│   ├── m1_data_quality_audit.md          # M1: Complete data quality audit & funnel
-│   ├── m1_audit_summary.json             # Machine-readable M1 audit metrics
-│   ├── m3_q1_q12_answers.md              # M3: Audited Q1–Q12 answer table + SQL queries
-│   └── m3_q1_q12_answers.json            # Machine-readable M3 answers
-├── sql/
-│   ├── 01_schema.sql                     # MySQL 8.0 normalized DDL (raw + clean + calendar_nights)
-│   ├── 02_cleaning_pipeline.sql          # Pure MySQL 8.0 CTE cleaning pipeline
-│   └── 03_business_questions_q1_q12.sql  # Audited Q1–Q12 business queries
-├── src/
-│   ├── download_data.py                  # Reproducible dataset downloader (v1.1)
-│   ├── m1_data_audit.py                  # Day 1: M1 data profiling & integrity assertions
-│   ├── clean_data.py                     # Day 2: Deterministic cleaning pipeline
-│   └── run_day2_sql_audit.py             # Day 2: SQL execution, pandas cross-check & M3 exporter
-├── AI_JUDGMENT_LOG.md                    # M7: Running log of AI assistance, checks & catches
-└── requirements.txt
-```
-
----
-
-## Quick Start
+## 🚀 Quick Start
 
 ```bash
-# 1. Clone and set up virtual environment
 git clone https://github.com/Charan1845/zippto-night-owl.git
 cd zippto-night-owl
+
 python -m venv .venv
-.venv\Scripts\activate          # Windows (macOS/Linux: source .venv/bin/activate)
+.venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 
-# 2. Download dataset & run Day 1 M1 Data Quality Audit
-python src/download_data.py
-python src/m1_data_audit.py
+python src/download_data.py       # fetch the v1.1 dataset into data/raw/
+python src/m1_data_audit.py       # M1: data quality audit
+python src/run_day2_sql_audit.py  # clean → run Q1–Q12 SQL → verify against pandas
+```
 
-# 3. Run Day 2 Cleaning Pipeline + SQL Q1–Q12 Audit & Pandas Cross-Check
-python src/run_day2_sql_audit.py
+<details>
+<summary>Run against a real MySQL 8.0 server</summary>
 
-# (Optional) Execute the full schema + CTE pipeline + Q1–Q12 against a local MySQL 8.0 server:
-# set MYSQL_USER=root && set MYSQL_PASSWORD=your_password
+```powershell
+$env:MYSQL_USER = "root"
+$env:MYSQL_PASSWORD = "<your password>"
 python src/run_day2_sql_audit.py --mysql
 ```
 
----
+This creates the `zippto_night_owl` database, loads raw orders, runs the pure-SQL cleaning pipeline (`sql/02_cleaning_pipeline.sql`), and verifies all 12 answers again.
 
-## Deliverables & 6-Day Roadmap
-
-| Day | Milestone | Status | Key Artifact |
-| :--- | :--- | :---: | :--- |
-| **Day 1** | **M1** — Data Quality Audit & Forensics | ✅ Done | [`reports/m1_data_quality_audit.md`](reports/m1_data_quality_audit.md) |
-| **Day 2** | **M3** — MySQL 8.0 Pipeline & Audited Q1–Q12 SQL Suite | ✅ Done | [`reports/m3_q1_q12_answers.md`](reports/m3_q1_q12_answers.md) |
-| **Day 3** | **M2** — Unit Economics & Contribution Margin Model | ⏳ Next | City × hour-band margin build-up & breakeven analysis |
-| **Day 4** | **M4** — Free-Delivery Experiment Readout & Novelty Analysis | ⬜ Planned | Randomization check, CIs, significance, weekly decay |
-| **Day 5** | **M5** — Live Streamlit Dashboard + Bonus Modules | ⬜ Planned | Interactive dashboard, halo effect, 4-week forecast, ask-the-data |
-| **Day 6** | **M6 & M7** — 1-Page CFO Memo, Final PDF Report & AI Judgment Log | ⬜ Planned | [`AI_JUDGMENT_LOG.md`](AI_JUDGMENT_LOG.md) + final PDF |
+</details>
 
 ---
 
-## Key Data Quality Catches ([`AI_JUDGMENT_LOG.md`](AI_JUDGMENT_LOG.md))
+## 📁 Repository Layout
 
-- **Non-exact duplicate `order_id` trap:** Naive `drop_duplicates()` removes only **1,133** rows, missing **2,569** duplicate `order_id` pairs that differ solely in city spelling (`Mumbai`/`Bombay`) or UTC vs. IST `source_system`. Normalizing first confirms **0 business-field conflicts** across all **3,702** duplicate pairs.
-- **UTC → IST midnight boundary shift:** Converting **102,224** `legacy_pos` UTC timestamps to IST reclassifies **8,769** delivered orders from Day → Night and **6,715** from Night → Day.
-- **+6h refund timestamp offset:** Every `REFUNDED` row is stamped exactly **+6 hours** after its parent order — filtering refunds by their own timestamp would misclassify **4,303** night/day refunds and **33** pre/post-launch refunds. All queries join `refunds.parent_order_id = orders_delivered.order_id`.
-- **Zero-order store-nights safeguard:** Fixed night store cost (`₹2,300/store/night`) is computed via an explicit `stores × calendar_nights` cross-join (`16 × 56 = 896` store-nights = `₹2,060,800`), never by counting active order dates.
+```text
+zippto-night-owl/
+├── sql/
+│   ├── 01_schema.sql                      # tables, keys, indexes
+│   ├── 02_cleaning_pipeline.sql           # raw → clean, in pure SQL
+│   └── 03_business_questions_q1_q12.sql   # the 12 answers
+├── src/
+│   ├── download_data.py                   # reproducible download
+│   ├── m1_data_audit.py                   # M1 audit + integrity assertions
+│   ├── clean_data.py                      # cleaning pipeline → data/clean/
+│   └── run_day2_sql_audit.py              # runs SQL, cross-checks, writes M3 report
+├── reports/                               # M1 audit, M3 answers (md + json)
+├── notebooks/                             # M2 / M4 analysis (coming)
+├── app/                                   # Streamlit dashboard (coming)
+├── data/                                  # raw + clean (gitignored, regenerated)
+└── AI_JUDGMENT_LOG.md                     # M7: where AI helped and where it was wrong
+```
+
+---
+
+## 🗺️ Roadmap
+
+| | Milestone | Deliverable |
+| :-: | :--- | :--- |
+| ✅ | **M1** Data quality audit | [`m1_data_quality_audit.md`](reports/m1_data_quality_audit.md) |
+| ✅ | **M3** 12 business questions in SQL | [`m3_q1_q12_answers.md`](reports/m3_q1_q12_answers.md) |
+| ⏳ | **M2** Unit economics by hour band and city | Margin waterfall, break-even analysis |
+| ⬜ | **M4** Experiment readout | Randomisation check, CIs, novelty effect over weeks |
+| ⬜ | **M5** Live dashboard | Streamlit, filters by city / hour band / week / group |
+| ⬜ | **M6** CFO memo | One page: decision, 3 pieces of evidence, risks |
+| ⬜ | **M7** AI judgment log | [`AI_JUDGMENT_LOG.md`](AI_JUDGMENT_LOG.md) (updated daily) |
+| ⬜ | **Bonus** | Day-time halo effect, 4-week night forecast, "ask the data" chat |
+
+---
+
+<div align="center">
+
+<sub>Built for the India AI Open, Round 2 · Data Analyst (Build) · Dataset: Zippto Night Owl v1.1</sub>
+
+</div>
