@@ -3,7 +3,5 @@ __pycache__/
 *.pyc
 .env
 .ipynb_checkpoints/
-data/raw/*.zip
-data/raw/*.csv
-data/clean/*.csv
-data/clean/*.parquet
+data/raw/
+data/clean/

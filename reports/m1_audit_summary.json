@@ -59,17 +59,6 @@
       "legacy_pos|Z=True": 102224
     }
   },
-  "duplicates_raw": {
-    "exact_duplicate_rows": 1133,
-    "duplicate_order_id_rows": 3702,
-    "unique_order_ids_with_duplicates": 3702,
-    "duplicate_order_ids_with_conflicting_values": 2569,
-    "duplicate_rows_by_status": {
-      "DELIVERED": 3477,
-      "REFUNDED": 123,
-      "CANCELLED": 102
-    }
-  },
   "cities_raw": {
     "canonical_cities": [
       "Bengaluru",
@@ -92,7 +81,23 @@
       "'hyderabad '": 9041,
       "'Hyd'": 9035
     },
-    "non_canonical_rows": 102359
+    "non_canonical_rows": 102359,
+    "unmapped_rows": 0
+  },
+  "duplicates_raw": {
+    "exact_duplicate_rows": 1133,
+    "duplicate_order_id_rows": 3702,
+    "unique_order_ids_with_duplicates": 3702,
+    "duplicate_order_ids_with_raw_differences": 2569,
+    "dup_pairs_differing_in_raw_city": 1794,
+    "dup_pairs_differing_in_raw_timestamp_or_source": 1547,
+    "dup_pairs_differing_in_source_system": 1547,
+    "post_normalization_business_conflicts": {},
+    "duplicate_rows_by_status": {
+      "DELIVERED": 3477,
+      "REFUNDED": 123,
+      "CANCELLED": 102
+    }
   },
   "test_orders_raw": {
     "is_test_value_counts": {
@@ -118,6 +123,8 @@
   },
   "dimensions_audit": {
     "customers_unique_ids": 42000,
+    "customers_nulls": 0,
+    "customers_exact_dups": 0,
     "customers_city_values": {
       "Bengaluru": 14374,
       "Mumbai": 12641,
@@ -144,9 +151,9 @@
     "exp_assigned_at_values": {
       "2026-09-28": 42000
     },
-    "orders_missing_customer_fk": 917,
-    "orders_missing_store_fk": 0,
-    "orders_missing_rider_fk": 0
+    "orders_missing_customer_fk_raw": 917,
+    "orders_missing_store_fk_raw": 0,
+    "orders_missing_rider_fk_raw": 0
   },
   "cleaning_funnel": {
     "raw_rows": 340249,
@@ -164,11 +171,30 @@
     "max_created_at_ist": "2026-11-22 23:59:33",
     "delivered_since_launch": 173726
   },
+  "post_clean_integrity": {
+    "delivered_missing_customer_fk": 0,
+    "delivered_null_delivered_minutes": 0,
+    "delivered_city_mismatch_vs_store": 0,
+    "delivered_city_mismatch_vs_customer": 0,
+    "night_orders_pre_launch": 0,
+    "night_orders_at_non_night_stores": 0,
+    "orders_at_exact_04_00_00": 0,
+    "refunds_clean_count": 10005,
+    "refunds_parent_status_counts": {
+      "DELIVERED": 10005
+    },
+    "refunds_full_count": 66,
+    "refunds_partial_count": 9939,
+    "refund_timestamp_offset_hours_min": 6.0,
+    "refund_timestamp_offset_hours_max": 6.0,
+    "refunds_crossing_day_night_vs_parent": 4303,
+    "refunds_crossing_launch_vs_parent": 33
+  },
   "utc_shift_impact_on_delivered": {
-    "delivered_utc_rows": 95320,
-    "raw_utc_in_00_04": 6767,
-    "converted_ist_in_00_04": 8835,
-    "reclassified_day_to_night": 8835,
-    "reclassified_night_to_day": 6767
+    "delivered_utc_rows": 94603,
+    "raw_utc_in_00_04": 6715,
+    "converted_ist_in_00_04": 8769,
+    "reclassified_day_to_night": 8769,
+    "reclassified_night_to_day": 6715
   }
 }
