@@ -1,0 +1,129 @@
+{
+  "halo": {
+    "segments": [
+      {
+        "segment": "Night Adopters (>=1 night order)",
+        "users": 8968,
+        "pre_day_orders_per_user": 3.454,
+        "post_day_orders_per_user": 3.439,
+        "delta_day_orders": -0.015,
+        "pre_day_gmv_per_user": 1991.08,
+        "post_day_gmv_per_user": 1976.54,
+        "delta_day_gmv": -14.53
+      },
+      {
+        "segment": "Day-Only Users (0 night orders)",
+        "users": 33032,
+        "pre_day_orders_per_user": 3.399,
+        "post_day_orders_per_user": 3.437,
+        "delta_day_orders": 0.038,
+        "pre_day_gmv_per_user": 1960.87,
+        "post_day_gmv_per_user": 1978.02,
+        "delta_day_gmv": 17.15
+      }
+    ],
+    "did": {
+      "did_day_orders_per_user": -0.053,
+      "did_day_orders_ci_low": -0.1141,
+      "did_day_orders_ci_high": 0.0081,
+      "did_day_orders_p_value": 0.08889780166648435,
+      "did_day_gmv_per_user": -31.69,
+      "did_day_gmv_ci_low": -70.57,
+      "did_day_gmv_ci_high": 7.2,
+      "did_day_gmv_p_value": 0.1102327268951377
+    }
+  },
+  "forecast_backtest": {
+    "holdout_days": 14,
+    "backtest_mae_orders_per_night": 23.6,
+    "backtest_mape_pct": 4.61,
+    "daily_trend_slope": -1.053,
+    "residual_std": 25.49
+  },
+  "weekly_actual": [
+    {
+      "week_num": 9,
+      "orders": 3946
+    },
+    {
+      "week_num": 10,
+      "orders": 3766
+    },
+    {
+      "week_num": 11,
+      "orders": 3791
+    },
+    {
+      "week_num": 12,
+      "orders": 3560
+    },
+    {
+      "week_num": 13,
+      "orders": 3538
+    },
+    {
+      "week_num": 14,
+      "orders": 3637
+    },
+    {
+      "week_num": 15,
+      "orders": 3567
+    },
+    {
+      "week_num": 16,
+      "orders": 3538
+    }
+  ],
+  "weekly_forecast": [
+    {
+      "week_num": 17,
+      "predicted_orders": 3436,
+      "ci_low": 3086,
+      "ci_high": 3785
+    },
+    {
+      "week_num": 18,
+      "predicted_orders": 3384,
+      "ci_low": 3034,
+      "ci_high": 3734
+    },
+    {
+      "week_num": 19,
+      "predicted_orders": 3332,
+      "ci_low": 2983,
+      "ci_high": 3682
+    },
+    {
+      "week_num": 20,
+      "predicted_orders": 3281,
+      "ci_low": 2931,
+      "ci_high": 3631
+    }
+  ],
+  "city_4w_forecast": [
+    {
+      "city": "Bengaluru",
+      "historical_share_pct": 34.32,
+      "forecast_4w_orders": 4610,
+      "forecast_orders_per_store_night": 41.16
+    },
+    {
+      "city": "Gurugram",
+      "historical_share_pct": 17.85,
+      "forecast_4w_orders": 2398,
+      "forecast_orders_per_store_night": 21.41
+    },
+    {
+      "city": "Hyderabad",
+      "historical_share_pct": 17.25,
+      "forecast_4w_orders": 2317,
+      "forecast_orders_per_store_night": 20.69
+    },
+    {
+      "city": "Mumbai",
+      "historical_share_pct": 30.58,
+      "forecast_4w_orders": 4108,
+      "forecast_orders_per_store_night": 36.68
+    }
+  ]
+}
