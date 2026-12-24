@@ -24,3 +24,10 @@ Running log of where AI assisted, how every output was independently verified, a
 - **Issues / edge cases caught:**
   - *Empty 04:00–06:00 hour band:* Initial hour-band bucketing included `Early Morning (04-06)` based on `cost_rider_by_hour.csv`, which produced a `nan` row because Zippto has zero orders between 04:00 and 06:00 IST. Removed the empty bucket so only active operating bands (`Night 00–04`, `Day 06–22`, `Late Evening 22–24`) appear.
   - *Hardcoded executive summary drift:* First draft of `export_report` had estimated control-group city margins in prose (`+₹10.69` / `+₹3.13`) instead of reading the computed values (`Bengaluru +₹10.67`, `Mumbai +₹4.52`). Refactored `export_report` to pull every single narrative number directly from computed dataframes.
+
+## Day 4 — Free-Delivery Experiment Readout & Novelty Analysis (M4)
+- **Where AI helped:** Built the statistical testing script (`src/m4_experiment_readout.py`), novelty-decay and confidence-interval charts (`reports/figures/m4_*.png`), and M4 notebook (`notebooks/02_m4_experiment_readout.ipynb`).
+- **How we verified:** Cross-checked night orders per assigned user (`0.7467` vs. `0.6501`) and % lift (`+14.85%`) programmatically against `reports/m3_q1_q12_answers.json` (Q12), and inspected every p-value and 95% CI table line-by-line.
+- **Issues / edge cases caught:**
+  - *Overstated balance claim caught on review:* Initial prose claimed "all pre-launch Weeks 1–8 metrics show zero statistically significant imbalance," whereas the actual balance table showed Pre-Launch Active User Rate was +1.05 pp higher in `free_delivery` (86.82% vs. 85.77%, p = 0.0017) while pre-launch orders/user, GMV/user, and AOV were cleanly balanced. Updated the executive summary to disclose this covariate difference transparently.
+  - *Novelty decay hidden in 8-week average:* Looking only at the pooled +14.85% lift hides that Week 9 started at +36.57% and decayed to +7.47% in Week 15 (p = 0.062) and -0.03% in Week 16 (p = 0.994), proving the free-delivery subsidy is transient and value-destructive (-₹12.48 night variable margin/user).

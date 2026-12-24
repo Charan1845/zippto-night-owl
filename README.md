@@ -11,12 +11,13 @@
 [![pandas](https://img.shields.io/badge/pandas-2.2-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 
-[![Status](https://img.shields.io/badge/status-Day_3_of_6-2ea44f?style=flat-square)](#-roadmap)
+[![Status](https://img.shields.io/badge/status-Day_4_of_6-2ea44f?style=flat-square)](#-roadmap)
 [![Q1–Q12](https://img.shields.io/badge/Q1--Q12-SQL_%E2%86%94_pandas_verified-blue?style=flat-square)](reports/m3_q1_q12_answers.md)
 [![Data Quality](https://img.shields.io/badge/M1-5_planted_issues_fixed-orange?style=flat-square)](reports/m1_data_quality_audit.md)
 [![Unit Economics](https://img.shields.io/badge/M2-Unit_Economics_Complete-8A2BE2?style=flat-square)](reports/m2_unit_economics.md)
+[![Experiment](https://img.shields.io/badge/M4-Experiment_Audited-008080?style=flat-square)](reports/m4_experiment_readout.md)
 
-**[📊 Answer Table](reports/m3_q1_q12_answers.md)** · **[💰 Unit Economics](reports/m2_unit_economics.md)** · **[🔍 Data Audit](reports/m1_data_quality_audit.md)** · **[🧠 AI Judgment Log](AI_JUDGMENT_LOG.md)** · **[🗄️ SQL](sql/)**
+**[📊 Answer Table](reports/m3_q1_q12_answers.md)** · **[💰 Unit Economics](reports/m2_unit_economics.md)** · **[🧪 Experiment](reports/m4_experiment_readout.md)** · **[🔍 Data Audit](reports/m1_data_quality_audit.md)** · **[🧠 AI Judgment Log](AI_JUDGMENT_LOG.md)** · **[🗄️ SQL](sql/)**
 
 </div>
 
@@ -180,6 +181,7 @@ python src/download_data.py       # fetch the v1.1 dataset into data/raw/
 python src/m1_data_audit.py       # M1: data quality audit
 python src/run_day2_sql_audit.py  # M3: clean → run Q1–Q12 SQL → verify against pandas
 python src/m2_unit_economics.py   # M2: unit economics waterfall, charts & breakeven
+python src/m4_experiment_readout.py  # M4: experiment balance, CIs & novelty decay
 ```
 
 <details>
@@ -226,8 +228,8 @@ zippto-night-owl/
 | ✅ | **M1** Data quality audit | [`m1_data_quality_audit.md`](reports/m1_data_quality_audit.md) |
 | ✅ | **M3** 12 business questions in SQL | [`m3_q1_q12_answers.md`](reports/m3_q1_q12_answers.md) |
 | ✅ | **M2** Unit economics by hour band and city | [`m2_unit_economics.md`](reports/m2_unit_economics.md) · [`01_m2_unit_economics.ipynb`](notebooks/01_m2_unit_economics.ipynb) |
-| ⏳ | **M4** Experiment readout | Randomisation check, CIs, novelty effect over weeks |
-| ⬜ | **M5** Live dashboard | Streamlit, filters by city / hour band / week / group |
+| ✅ | **M4** Experiment readout | [`m4_experiment_readout.md`](reports/m4_experiment_readout.md) · [`02_m4_experiment_readout.ipynb`](notebooks/02_m4_experiment_readout.ipynb) |
+| ⏳ | **M5** Live dashboard | Streamlit, filters by city / hour band / week / group |
 | ⬜ | **M6** CFO memo | One page: decision, 3 pieces of evidence, risks |
 | ⬜ | **M7** AI judgment log | [`AI_JUDGMENT_LOG.md`](AI_JUDGMENT_LOG.md) (updated daily) |
 | ⬜ | **Bonus** | Day-time halo effect, 4-week night forecast, "ask the data" chat |
