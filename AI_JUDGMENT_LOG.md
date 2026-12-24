@@ -17,3 +17,10 @@ Running log of where AI assisted, how every output was independently verified, a
 - **Issues / edge cases caught:**
   - *Store-nights with zero orders (Q6/Q7):* Explicitly built a `calendar_nights` table (56 nights from `2026-09-28` to `2026-11-22`) cross-joined to `stores WHERE night_enabled = 1` (16 stores × 56 nights = 896 store-nights = ₹2,060,800) rather than counting `DISTINCT (store_id, order_date_ist)` from `orders_delivered`, ensuring zero-order store-nights are never silently dropped.
   - *Refund attribution join (Q2/Q9):* Joined `refunds` to `orders_delivered` on `parent_order_id = order_id` and filtered by the *parent* order's `since_launch` and `is_night` flags (preventing the +6h refund timestamp offset from leaking 4,303 night refunds into day and 33 pre-launch refunds into post-launch).
+
+## Day 3 — Unit Economics & Contribution Margin Model (M2)
+- **Where AI helped:** Built the simple, review-ready M2 SQL suite (`sql/04_unit_economics_m2.sql`), unit economics model and chart generator (`src/m2_unit_economics.py`), and M2 notebook (`notebooks/01_m2_unit_economics.ipynb`).
+- **How we verified:** Cross-checked the M2 model's Night (`-₹21.52`) and Day (`+₹97.17`) contribution margins and worst-city ranking (`Hyderabad: -₹52.14`) programmatically against `reports/m3_q1_q12_answers.json` (Q6/Q7).
+- **Issues / edge cases caught:**
+  - *Empty 04:00–06:00 hour band:* Initial hour-band bucketing included `Early Morning (04-06)` based on `cost_rider_by_hour.csv`, which produced a `nan` row because Zippto has zero orders between 04:00 and 06:00 IST. Removed the empty bucket so only active operating bands (`Night 00–04`, `Day 06–22`, `Late Evening 22–24`) appear.
+  - *Hardcoded executive summary drift:* First draft of `export_report` had estimated control-group city margins in prose (`+₹10.69` / `+₹3.13`) instead of reading the computed values (`Bengaluru +₹10.67`, `Mumbai +₹4.52`). Refactored `export_report` to pull every single narrative number directly from computed dataframes.
