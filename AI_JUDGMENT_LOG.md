@@ -31,3 +31,10 @@ Running log of where AI assisted, how every output was independently verified, a
 - **Issues / edge cases caught:**
   - *Overstated balance claim caught on review:* Initial prose claimed "all pre-launch Weeks 1–8 metrics show zero statistically significant imbalance," whereas the actual balance table showed Pre-Launch Active User Rate was +1.05 pp higher in `free_delivery` (86.82% vs. 85.77%, p = 0.0017) while pre-launch orders/user, GMV/user, and AOV were cleanly balanced. Updated the executive summary to disclose this covariate difference transparently.
   - *Novelty decay hidden in 8-week average:* Looking only at the pooled +14.85% lift hides that Week 9 started at +36.57% and decayed to +7.47% in Week 15 (p = 0.062) and -0.03% in Week 16 (p = 0.994), proving the free-delivery subsidy is transient and value-destructive (-₹12.48 night variable margin/user).
+
+## Day 5 — Live Streamlit Dashboard (M5) & Bonus Modules
+- **Where AI helped:** Built the daytime halo DiD and 4-week night demand forecast (`src/bonus_analysis.py`) and the interactive 4-tab Streamlit dashboard (`app/dashboard.py`) with sidebar filters, store-level drill-down, Plotly visuals, and an "Ask the Data" chat tab.
+- **How we verified:** Ran `streamlit.testing.v1.AppTest` against `app/dashboard.py` to confirm zero runtime exceptions and exact KPI agreement (`173,726` orders since launch, `₹9.51 Cr` net GMV, `₹558.37` AOV, `68.90%` on-time). Verified the 4-week forecast with a 2-week holdout backtest (`MAPE = 4.61%`).
+- **Issues / edge cases caught:**
+  - *Streamlit 1.69 API deprecation:* Initial dashboard used `use_container_width=True`, which triggered deprecation warnings in `AppTest` under Streamlit 1.69. Updated all chart/table/button calls to `width="stretch"` for clean, warning-free execution.
+  - *Selection bias in daytime halo:* A naive post-launch comparison could misread baseline heavy buyers as a night-to-day halo; using Difference-in-Differences (Pre Weeks 1–8 vs. Post Weeks 9–16) confirmed there is **no** positive daytime halo (`-0.053` day orders/user, `p = 0.0889`).
