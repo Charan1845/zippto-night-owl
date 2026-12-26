@@ -11,14 +11,14 @@
 [![pandas](https://img.shields.io/badge/pandas-2.2-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 
-[![Status](https://img.shields.io/badge/status-Day_5_of_6-2ea44f?style=flat-square)](#-roadmap)
+[![Status](https://img.shields.io/badge/status-Complete_(6_of_6)-2ea44f?style=flat-square)](#-roadmap)
 [![Q1–Q12](https://img.shields.io/badge/Q1--Q12-SQL_%E2%86%94_pandas_verified-blue?style=flat-square)](reports/m3_q1_q12_answers.md)
 [![Data Quality](https://img.shields.io/badge/M1-5_planted_issues_fixed-orange?style=flat-square)](reports/m1_data_quality_audit.md)
 [![Unit Economics](https://img.shields.io/badge/M2-Unit_Economics_Complete-8A2BE2?style=flat-square)](reports/m2_unit_economics.md)
 [![Experiment](https://img.shields.io/badge/M4-Experiment_Audited-008080?style=flat-square)](reports/m4_experiment_readout.md)
 [![Bonus](https://img.shields.io/badge/Bonus-Halo_%2B_Forecast_%2B_Chat-FF4B4B?style=flat-square)](reports/bonus_analysis.md)
 
-**[📊 Answer Table](reports/m3_q1_q12_answers.md)** · **[💰 Unit Economics](reports/m2_unit_economics.md)** · **[🧪 Experiment](reports/m4_experiment_readout.md)** · **[✨ Bonus](reports/bonus_analysis.md)** · **[🔍 Data Audit](reports/m1_data_quality_audit.md)** · **[🧠 AI Judgment Log](AI_JUDGMENT_LOG.md)**
+**[📄 Final PDF Report](reports/zippto_night_owl_final_report.pdf)** · **[📋 1-Page CFO Memo](reports/m6_cfo_memo.md)** · **[📊 Answer Table](reports/m3_q1_q12_answers.md)** · **[💰 Unit Economics](reports/m2_unit_economics.md)** · **[🧪 Experiment](reports/m4_experiment_readout.md)** · **[✨ Bonus](reports/bonus_analysis.md)** · **[🧠 AI Judgment Log](AI_JUDGMENT_LOG.md)**
 
 </div>
 
@@ -80,8 +80,8 @@ This repo settles it with cleaned, reproducible data. Every number traces back t
 | **Repeat rate** (2+ night orders) | 85.72% | — | The habit is real |
 | **Free-delivery lift** (night orders/user) | +14.85% | — | Raw lift; significance testing is pending (M4) |
 
-> [!NOTE]
-> **Early read (not a final verdict):** both sides are partly right. Night orders are margin-negative after store costs, but the habit signal is strong. The unit-economics breakdown (M2) and the experiment readout with confidence intervals (M4) will decide the recommendation in the CFO memo.
+> [!IMPORTANT]
+> **Final Verdict ([`reports/m6_cfo_memo.md`](reports/m6_cfo_memo.md)):** Keep night delivery selectively — **end free delivery immediately (restore ₹25 fee)**, **trim the 3–4 AM hour** (58% of night losses), and **consolidate Gurugram & Hyderabad from 4 → 2 night stores** (keeping all 4 in Bengaluru & Mumbai, which are already profitable under the ₹25 fee at `+₹10.67` and `+₹4.52/order`). Free-delivery lift decayed from `+36.6%` in Week 9 to `-0.03%` in Week 16 (`p = 0.994`), and DiD confirms no daytime halo (`p = 0.0889`).
 
 ---
 
@@ -184,6 +184,7 @@ python src/run_day2_sql_audit.py  # M3: clean → run Q1–Q12 SQL → verify ag
 python src/m2_unit_economics.py   # M2: unit economics waterfall, charts & breakeven
 python src/m4_experiment_readout.py  # M4: experiment balance, CIs & novelty decay
 python src/bonus_analysis.py         # Bonus: daytime halo DiD & 4-week forecast
+python src/build_final_pdf.py        # M6 + Full Executive PDF Report
 streamlit run app/dashboard.py       # M5: interactive dashboard + Ask-the-Data chat
 ```
 
@@ -233,8 +234,8 @@ zippto-night-owl/
 | ✅ | **M2** Unit economics by hour band and city | [`m2_unit_economics.md`](reports/m2_unit_economics.md) · [`01_m2_unit_economics.ipynb`](notebooks/01_m2_unit_economics.ipynb) |
 | ✅ | **M4** Experiment readout | [`m4_experiment_readout.md`](reports/m4_experiment_readout.md) · [`02_m4_experiment_readout.ipynb`](notebooks/02_m4_experiment_readout.ipynb) |
 | ✅ | **M5** Live dashboard | [`app/dashboard.py`](app/dashboard.py) (filters by city / hour band / week / group + drill-down) |
-| ⏳ | **M6** CFO memo | One page: decision, 3 pieces of evidence, risks |
-| ⬜ | **M7** AI judgment log | [`AI_JUDGMENT_LOG.md`](AI_JUDGMENT_LOG.md) (updated daily) |
+| ✅ | **M6** CFO memo & Final PDF | [`m6_cfo_memo.md`](reports/m6_cfo_memo.md) · [`zippto_night_owl_final_report.pdf`](reports/zippto_night_owl_final_report.pdf) |
+| ✅ | **M7** AI judgment log | [`AI_JUDGMENT_LOG.md`](AI_JUDGMENT_LOG.md) |
 | ✅ | **Bonus** | [`bonus_analysis.md`](reports/bonus_analysis.md) (daytime halo DiD + 4-week forecast) + Ask-the-Data chat in `app/dashboard.py` |
 
 ---

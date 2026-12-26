@@ -38,3 +38,10 @@ Running log of where AI assisted, how every output was independently verified, a
 - **Issues / edge cases caught:**
   - *Streamlit 1.69 API deprecation:* Initial dashboard used `use_container_width=True`, which triggered deprecation warnings in `AppTest` under Streamlit 1.69. Updated all chart/table/button calls to `width="stretch"` for clean, warning-free execution.
   - *Selection bias in daytime halo:* A naive post-launch comparison could misread baseline heavy buyers as a night-to-day halo; using Difference-in-Differences (Pre Weeks 1–8 vs. Post Weeks 9–16) confirmed there is **no** positive daytime halo (`-0.053` day orders/user, `p = 0.0889`).
+
+## Day 6 — Dashboard BI Polish, 1-Page CFO Memo (M6) & Final Executive PDF Report
+- **Where AI helped:** Refined `app/dashboard.py` into a flat senior-analyst BI interface with live filters across all 4 tabs and City→Store→Hour drill-down, drafted the 1-page CFO memo (`reports/m6_cfo_memo.md`), and built the automated executive PDF generator (`src/build_final_pdf.py` → `reports/zippto_night_owl_final_report.pdf`).
+- **How we verified:** Ran `AppTest` asserting exact dashboard agreement with Q6 (`-₹21.52`), Q7 (`Hyderabad -₹52.14`), Q8 (`85.72%`), and Q12 (`+14.85%`) in both Light and Dark modes, and visually inspected every page of the rendered PDF report.
+- **Issues / edge cases caught:**
+  - *Dashboard UI & Dark Mode polish:* Initial UI had decorative AI-style pills, fake green `↑` arrows on non-delta subtitles, a blended green margin banner that obscured Night's loss, and low-contrast Dark Mode titles/delta pills. Replaced with a flat hairline header, semantic arrows only on true signed metrics, a Day vs. Night split strip, and full Dark Mode contrast overrides.
+  - *PDF table text overflow:* First draft of `build_final_pdf.py` used single-line `FPDF.cell()`, causing long answers in Q2/Q12 and M7 to overflow column borders. Replaced with `fpdf2`'s native auto-wrapping `pdf.table()` and visually verified clean wrapping on every page.

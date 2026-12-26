@@ -7,5 +7,6 @@ cryptography>=42.0.0
 openpyxl>=3.1.0
 plotly>=5.22.0
 matplotlib>=3.9.0
+fpdf2>=2.8.0
 streamlit>=1.36.0
 statsmodels>=0.14.0
